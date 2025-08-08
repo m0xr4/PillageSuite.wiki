@@ -1,1 +1,1 @@
-Welcome to the PillageSuite wiki!
+# Welcome to the Pillage Suite wiki!
