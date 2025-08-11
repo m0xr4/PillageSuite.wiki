@@ -12,7 +12,7 @@ runas /user:domain.local\username /netonly powershell
 .\PillageSuite.exe 
 ```
 
-<img width="1158" height="903" alt="active_index" src="https://github.com/user-attachments/assets/f8bdddf2-4f1b-43df-8477-9e6ed3c0f5eb" />
+<img width="550" height="450" alt="active_index" src="https://github.com/user-attachments/assets/f8bdddf2-4f1b-43df-8477-9e6ed3c0f5eb" />
 
 
 ## Enumerate Active Directory
