@@ -1,31 +1,39 @@
 # Predefined Queries
+These are queries shipped with Pillage Suite. They are accessible via the sidebar in the **Discovery** menu and serve as reference points for exploring your data (files, shares, ACLs, etc.).  
 
-Curated Cypher snippets shipped with the app.
-* Purpose: Quick-start discovery tasks (files, shares, ACLs, etc.).
-* Access: Discovery → Saved Queries → Predefined.
-* Behavior: Read-only. You can run them but not edit or delete.
+If you want to contribute, they are defined here:  
+<https://github.com/m0xr4/PillageSuite/blob/main/src-tauri/src/saved_queries.rs>
 
-# User defined Queries
+<img width="750" height="460" alt="image" src="https://github.com/user-attachments/assets/ddfb9fae-b981-452f-83de-4662db99df0d" />
 
-Your personal saved Cypher snippets.
-* Create: Write a query in the editor → Save → provide a name.
-* Manage: Discovery → Saved Queries → Your Saved Queries.
-* Actions: Run: Executes the stored Cypher. / Delete: Removes it from your list.
-* Scope: Persist across app restarts per user profile.
+# User-Defined Queries
+These are your personal saved Cypher snippets.  
+To create a new one:  
+1. Write a query in the editor.  
+2. Click **Save**.  
+3. Provide a name.  
 
-# Identity based Queries used for Node Details
-Predefined, context-aware queries for Identity nodes.
-* Access: Select a node of type Identity → Node Details → Predefined Queries.
-* Parameterization: Uses $nodeSID, which is auto-replaced with the selected node’s sid before execution.
-* Usage: Click to run; results appear like any other query output.
+You can run or delete your saved queries. They persist across app restarts.
+
+# Identity-Based Queries for Node Details
+These predefined, context-aware queries appear in the node details pane in the graph view for **Identity** nodes. 
+<img width="460" height="400" alt="image" src="https://github.com/user-attachments/assets/81abe377-4328-4c4c-8d80-12e0a11b09f8" />
+ 
+
+To change or extend them, you can either:  
+- Edit the source here (requires recompiling the app):  
+  <https://github.com/m0xr4/PillageSuite/blob/468128e52555466b525d557931aeccac185616ba/src-tauri/src/saved_queries.rs#L73>  
+- Modify the generated `.json` file on disk (see **Storage of Queries** below).  
+
+**Parameterization:** Uses `$nodeSID`, which is automatically replaced with the selected node’s SID before execution.
 
 # Storage of Queries
-User and predefined entries are stored in a single JSON file.
-* File name: saved_queries.json
-* Location: `%APPDATA%\com.pillagesuite.app\saved_queries.json`
-* Backup: Close the app, copy saved_queries.json to your backup location.
-* Transfer: Place saved_queries.json into the same directory on the target machine/user profile.
+User and predefined entries are stored together in a single JSON file on disk. This makes it easy to extend, save, or share your queries.
 
-**Notes:** If the file is missing, the app recreates it with defaults on next launch
+- **File name:** `saved_queries.json`  
+- **Location:** `%APPDATA%\com.pillagesuite.app\saved_queries.json`  
 
-<img width="293" height="754" alt="image" src="https://github.com/user-attachments/assets/f33e4382-8fa5-43d3-bfc1-a3aaf8a8d75e" />
+**Notes:** If the file is missing, the app will recreate it with default queries on the next launch.
+
+
+
