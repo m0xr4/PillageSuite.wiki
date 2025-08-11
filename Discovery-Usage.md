@@ -1,82 +1,64 @@
 # Intro
-This is the main menu to explore the imported data. Use it to write and run Cypher queries, inspect results as a table or graph, drill into node details, and quickly locate items via live search.
-<img width="1330" height="562" alt="image" src="https://github.com/user-attachments/assets/04d2a9d9-f877-476c-855a-e4cec3de0fad" />
+This is the main menu to explore imported data. Use it to write and run Cypher queries, inspect results as a table or graph, drill into node details, and quickly locate items via live search.
 
+<img width="650" height="280" alt="image" src="https://github.com/user-attachments/assets/04d2a9d9-f877-476c-855a-e4cec3de0fad" />
 
 # Query Editor
-A small editor field which allows you to write, run, abort, and save Cypher queries against your connected Neo4j database.
+The query editor allows you to write, run, abort, and save Cypher queries against your connected Neo4j database.
 
-- **Syntax**: Cypher
-- **Actions**: Run, Abort, Save
+- **Syntax**: Cypher  
+- **Actions**: Run, Abort, Save  
 
 <img width="937" height="269" alt="image" src="https://github.com/user-attachments/assets/cdf7f5b1-96b6-4f4f-b6d0-1eb9670448d4" />
 
-
 ## Run Query
-Executes the current Cypher query.
-
-- **How**: Click Run or use the keyboard shortcut (Ctrl/Cmd+Enter).
-- **Result**: The Results area updates with a Table view OR Graph view (if the result contains nodes/relationships).
+Executes the current Cypher query in the editor.  
+The result is displayed as a table or graph depending on the returned data.  
+- For graph output, return paths.  
+- For table output, return properties such as `name`, `path`, etc.
 
 ## Abort Query
-Stops a running query (useful for long-running operations).
-
-- **How**: Click Abort while the query is executing.
+Displayed only while a query is running. Stops execution, useful for long-running queries you want to cancel.
 
 ## Save Query
-Stores the current query for reuse.
+Stores the current query for reuse. You can name it, rerun it later, and delete it as needed.  
+Saved queries, along with all prebuilt queries, are stored in the corresponding folder in `%appdata%`.  
+More info: <https://github.com/m0xr4/PillageSuite/wiki/Query-Management#storage-of-queries>
 
-- **How**: Click Save, provide a name.
-- **Where**: Access saved items from the Saved Queries menu.
+# Table Functionality
+The table view allows interaction with query results in a familiar grid format.  
+- Sort columns by clicking the header.  
+- Click a cell to copy its value to the clipboard.
 
-## Output
-After running a query, the Results area provides:
-
-- **Table**: Tabular rows for quick sorting, copying, and exporting.
-- **Graph**: Visual network of nodes and relationships (when applicable).
-- **Messages**: Execution time, row counts, and any error details.
-
-# Table functionality
-Interact with query results in a familiar grid.
-
-- **Sort & Inspect**: Click column headers to sort
-- **Copy Value**: Copy the desired cell to copy its value.
-<img width="909" height="196" alt="image" src="https://github.com/user-attachments/assets/1f808782-c49b-41cb-b168-9b436cdc90de" />
-
+<img width="590" height="160" alt="image" src="https://github.com/user-attachments/assets/16fb0507-86cd-4187-a67e-13704b8b2ff2" />
 
 ### Export
-Export result data for reporting and downstream analysis.
+Export tables for reporting and downstream analysis.  
+- **CSV**: Click the CSV button (top-right of the table) to export.
 
-- **CSV**: Export the current table to CSV by clicking on the CSV button top right of the table
-
-# Graph functionality
+# Graph Functionality
 Explore results visually to understand relationships and context.
-<img width="1093" height="645" alt="image" src="https://github.com/user-attachments/assets/51524ea3-b3ed-4602-b27e-d9542543436c" />
 
+<img width="550" height="400" alt="image" src="https://github.com/user-attachments/assets/e490d1a3-df1a-47d6-aaae-3e15bd7d8124" />
 
 ### Node Details
-Click a node to open its details panel.
-
-- **What you see**: Labels, properties, and node specific Queries.
+Click a node to open its details panel.  
+- **Content**: Labels, properties, and node-specific queries.  
 - **Node Details Queries**: Executes a new query scoped to the selected node and displays results in the standard output area.
 
 ### Expand
-Use right click on a node to add related nodes/relationships around a selected node to broaden context.
+Right-click a node to add related nodes/relationships around it to broaden context.  
+- **Basic Expand**: When enabled, expand operations on files limit relationships to the most common ACLs.
 
-#### Basic Expand
-When this toggle is active, expand Operation on files will limit relationships to it to the most common ACLs.
-
-### Full-screen
-Toggle a full-screen graph canvas for focused analysis.
-
-- **How**: Click the Full-screen control in the graph toolbar.
+### Full-Screen
+Toggle a full-screen graph canvas for focused analysis.  
+- **How**: Click the Full-screen control in the graph toolbar.  
 - **Use case**: Presentations, screenshots, or deep exploration without UI distractions.
 
 # Live Search
-Instantly find nodes by their name.
-
-- **Scope**: Searches the name property of all nodes
-- **Behavior**: Results narrow as you type; clearing resets the view. Clicking on a result will center this node in the graph.
+Instantly find nodes by their name.  
+- **Scope**: Searches the `name` property of all nodes.  
+- **Behavior**: Results filter as you type; clearing resets the view. Clicking a result centers that node in the graph.  
 - **Tips**: Use distinctive substrings (e.g., partial hostnames, user IDs) for faster matches.
 
 <img width="279" height="282" alt="image" src="https://github.com/user-attachments/assets/4e94269b-7e02-468f-b908-59a4181775e6" />
