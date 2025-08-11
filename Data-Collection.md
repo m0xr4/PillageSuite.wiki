@@ -18,11 +18,15 @@ runas /user:domain.local\username /netonly powershell
 ## Enumerate Active Directory
 This module allows to connect to LDAP/S on DCs to collect all Users, Groups and Computers form the Domain. Username/Password or current Kerberos context can be used for authentication. This enumeration allows to correctly map nested permissions on shares and enable a complete picture. The tool will create a .ZIP file with the enumerated output. The module supports paged results and DCs using LDAP Signing.
 
+<img width="610" height="482" alt="image" src="https://github.com/user-attachments/assets/3c2df0e5-fe4e-4594-8ca2-0b78efa31346" />
+
 ## Enumerate Shares
-This module allows to enumerate shares on a given list of hostnames. The output is saved in a .TXT file and can be used as input for the "Index Shares from list" module.
+This module allows to enumerate shares on a given list of hostnames. The output is saved in a .TXT file and can be used as input for the "**Index Shares from list**" module.
 
 ## Enumerate and index Shares
 This module is basically a combination. Hostnames given as input are first enumerated for existing shares, the shares itself are then automatically indexed, using the options like max-depth (recursion) specified by the user. The output is written to a .JSONL file as the enumeration runs, so we don't run into memory limitations and get results even if the indexing gets somehow aborted.
+
+<img width="550" height="560" alt="image" src="https://github.com/user-attachments/assets/0a6120de-c07f-440b-892c-9194c5ff8c5e" />
 
 **Currently the following metadata are enumerated for each share, directory and file:**
 * Name
