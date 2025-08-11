@@ -1,15 +1,21 @@
 # Intro
-To actually start querying your indexed data, an import to the database is necessary. A ready to use docker configuration to host a neo4j instance is below. On windows, i recommend to use WSL to host the Docker container.
-Once the db is accessible, you can connect to it using the **Connection** menu. For importing data, use the **Import** sub menu and corresponding import modes to import generated outputs from the enumeration phase.
+To begin querying your indexed data, it must first be imported into the database. A ready-to-use Docker configuration for hosting a Neo4j instance is provided below.  
+On Windows, it is recommended to use WSL to host the Docker container.  
 
-<img width="1205" height="747" alt="import" src="https://github.com/user-attachments/assets/fa0deda0-d580-4e88-a4bd-906f64e69cac" />
+Once the database is accessible, connect to it using the **Connection** menu.  
+For importing data, use the **Import** submenu and the corresponding import modes to load generated outputs from the enumeration phase.  
 
+<img width="600" height="375" alt="import" src="https://github.com/user-attachments/assets/fa0deda0-d580-4e88-a4bd-906f64e69cac" />
 
 # Neo4j Backend
-Neo4j is used as a Database to hold all the enumerated data. below you can find a docker file to quickly spin up a neo4j Database. Usage of docker inside WSL is recommended.
-If you do not use this configuration below, make sure your neo4j instance has the apoc plugin installed.
-Username and password for the access is controlled with this line: ```NEO4J_AUTH=<username>/<your_password>```
-```
+Neo4j is used as the database to store all enumerated data.  
+Below is a Docker Compose configuration to quickly spin up a Neo4j database. Using Docker inside WSL is recommended.  
+
+If you do not use this configuration, ensure that your Neo4j instance has the **APOC** plugin installed.  
+The username and password for database access are set via:  
+`NEO4J_AUTH=<username>/<your_password>`
+
+~~~yaml
 version: "3.8"
 
 services:
@@ -29,13 +35,16 @@ services:
       - NEO4J_server_memory_heap_initial__size=4G
       - NEO4J_server_memory_heap_max__size=4G
       - NEO4J_dbms_memory_transaction_total_max=4G
-```
+~~~
 
 # Import Active Directory Data
-The import mode Import Domain Info accepts the generated .ZIP file from the corresponding Active Index module.
+The **Import Domain Info** mode accepts the generated `.ZIP` file from the corresponding **Active Index** module.
 
 # Import ShareIndex
-The import mode Import SharesIndex accepts the generated .JSONL file from the corresponding Active Index modules
+The **Import SharesIndex** mode accepts the generated `.JSONL` file from the corresponding **Active Index** module.
 
-# Create Builtin Identities
-The Create Builtin Identities Button is primarily useful when you do not index Domain information and want to resolve some builtin SIDs to their Display name, e.g. S-1–5–32–544 -> BUILTIN\Administrators. If you import domain information, there is no need to run this, as its already handled.
+# Create Built-in Identities
+The **Create Builtin Identities** button is primarily useful when domain information is not indexed and you want to resolve built-in SIDs to their display names  
+(e.g., `S-1-5-32-544` → `BUILTIN\Administrators`).  
+
+If domain information is imported, this step is unnecessary, as it is already handled during the import process.
