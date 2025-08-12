@@ -41,7 +41,7 @@ This module is basically a combination. Hostnames given as input are first enume
 As the name suggests, this module will index Shares from a predefined list of Shares.
 
 # Standalone Collection Methods
-The bundled application uses rust components to conduct the enumerations. These components where first built as standalone tools and are available here:
+The bundled application uses rust components to conduct the enumerations. These components where first built as standalone tools and are available here: [Pillage Suite Collectors](https://github.com/m0xr4/PillageSuite-Collectors)
 
 
 # Build your own Collector
