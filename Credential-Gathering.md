@@ -27,9 +27,9 @@ If a full enumeration is not required, the generated list can be customized. For
 This button creates a list of files that may potentially contain credentials.
 When executed, it runs a built-in query that returns all files matching the specified file extension. As with the strings file, you can modify this query to target additional file types, filter by filename patterns, or apply other criteria.
 
-By default, the query excludes files larger than 5 MB. This limitation is intentional—since each file will be scanned line by line, restricting file size helps reduce processing time and resource usage. Consider adjusting the size limit to match your environment and performance requirements.
+By default, the query excludes files larger than 15 MB. This limitation is intentional—since each file will be scanned line by line, restricting file size helps reduce processing time and resource usage. Consider adjusting the size limit to match your environment and performance requirements.
 
-<img width="759" height="233" alt="image" src="https://github.com/user-attachments/assets/639f9fc8-e9c2-4cee-957c-9717eabf0fd1" />
+<img width="902" height="273" alt="image" src="https://github.com/user-attachments/assets/dee9b496-34a5-4cdc-81b5-9a98c73f1ecb" />
 
 **Result:** Writes .\\file_list_YYYYMMDD_HHMMSS.txt in the current working directory.
 
